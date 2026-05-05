@@ -1,0 +1,19 @@
+# ╔═══════════════════════════════════════╗
+# ║     JARVIS - Python Dependencies      ║
+# ╚═══════════════════════════════════════╝
+# Install karne ke liye:
+#   pip install -r requirements.txt
+
+# Voice Recognition
+SpeechRecognition==3.10.4
+PyAudio==0.2.14          # Microphone ke liye
+
+# Text to Speech
+pyttsx3==2.90
+
+# AI (dono mein se ek use karo)
+google-generativeai==0.4.0   # FREE - Gemini API
+# openai==1.14.0             # Paid - GPT
+
+# HTTP Requests (backup ke liye)
+requests==2.31.0

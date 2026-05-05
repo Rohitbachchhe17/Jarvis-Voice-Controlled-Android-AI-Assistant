@@ -1,0 +1,121 @@
+╔══════════════════════════════════════════════════════════════╗
+║                 🤖 JARVIS SETUP GUIDE                        ║
+║         Step-by-Step Installation in Hindi                   ║
+╚══════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📦 STEP 1: Python Install Karo (agar nahi hai toh)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1. https://python.org pe jao
+  2. Python 3.10+ download karo
+  3. Install karte waqt "Add to PATH" checkbox ZAROOR tick karo
+  4. CMD mein check karo: python --version
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📦 STEP 2: Libraries Install Karo
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  CMD/Terminal kholo aur ye commands chalao:
+
+  cd jarvis                        ← jarvis folder mein jao
+  pip install -r requirements.txt  ← sab libraries install hongi
+
+  ⚠️  PyAudio error aaye toh:
+    Windows: pip install pipwin && pipwin install pyaudio
+    Ya: https://www.lfd.uci.edu/~gohlke/pythonlibs/#pyaudio
+        se .whl file download karo phir:
+        pip install PyAudio-0.2.14-cp311-cp311-win_amd64.whl
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📦 STEP 3: ADB (Android Debug Bridge) Install Karo
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1. Google pe search karo: "Android Platform Tools download"
+     Ya seedha: https://developer.android.com/studio/releases/platform-tools
+  2. Windows ke liye ZIP download karo
+  3. Extract karo C:\platform-tools\ mein
+  4. CMD mein check karo: adb version
+  
+  ⚠️  Agar adb command nahi chali:
+    - C:\platform-tools\ ko System PATH mein add karo
+    - System Properties → Environment Variables → Path → Add
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 STEP 4: Android Phone Setup Karo
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Settings → About Phone → Build Number par 7 baar tap karo
+  → "Developer Options" unlock ho jayega
+  
+  Phir Settings → Developer Options:
+  ✅ USB Debugging → ON karo
+  ✅ Install via USB → ON karo (optional)
+  
+  USB se connect karo aur "Allow USB Debugging" popup pe
+  "Always Allow" click karo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🌐 STEP 5: WiFi se Connect Karo (Optional - USB ke baad)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Pehle USB se connect karo, phir CMD mein:
+  
+  adb tcpip 5555
+  
+  Ab phone ka WiFi IP dhundho:
+  Settings → About Phone → Status → IP Address
+  (example: 192.168.1.5)
+  
+  Phir Jarvis mein:
+  python jarvis_main.py --wifi 192.168.1.5
+  
+  Ab USB nikaal sakte ho! WiFi se chalega.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🤖 STEP 6: Free AI API Key Lo (Optional but Recommended)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Google Gemini API (BILKUL FREE):
+  1. https://makersuite.google.com/app/apikey pe jao
+  2. "Create API Key" click karo
+  3. Key copy karo
+  4. core/ai_brain.py mein daalo:
+     self.gemini_key = "APNI_KEY_YAHAN"
+  
+  Ya environment variable set karo:
+  Windows: setx GEMINI_API_KEY "apni_key_yahan"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚀 STEP 7: JARVIS CHALAO!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  CMD mein jarvis folder mein jao:
+  
+  python jarvis_main.py
+  
+  Jarvis bolega: "Haan sir, main taiyar hoon!"
+  
+  Ab "Jarvis" bolo → wo "Haan sir?" bolega → command bolo!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🗣️  COMMANDS KE EXAMPLES (Hinglish mein bolo)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  "Jarvis"                   → Wake up
+  "Rahul ko call lagao"      → Rahul ko call
+  "WhatsApp kholo"           → WhatsApp open
+  "Instagram kholo"          → Instagram open
+  "Google pe cricket dhundho"→ Google search
+  "YouTube pe songs"         → YouTube search
+  "Kitne baje hain"          → Time batao
+  "Aaj ki date kya hai"      → Date batao
+  "Screenshot lo"            → Screenshot
+  "Volume badhao"            → Volume up
+  "Battery kitni hai"        → Battery %
+  "Band karo"                → Jarvis off
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+❓ PROBLEMS? SOLUTIONS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ❌ "Phone nahi mila" → USB Debugging ON hai? USB cable check karo
+  ❌ "PyAudio error"   → Upar wala PyAudio workaround try karo
+  ❌ "Nahi sun raha"   → Microphone permissions check karo
+  ❌ "ADB nahi mila"   → PATH mein add karo (Step 3)
+  ❌ "AI kaam nahi"    → Gemini API key add karo (Step 6)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Made with ❤️  - Your Personal JARVIS is Ready, Sir!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
